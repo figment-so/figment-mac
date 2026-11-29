@@ -18,7 +18,15 @@ from there. Do not quote a price from memory.
 
 Feedback: `POST https://figment.so/api/agent/v1/feedback` with `{"message":"..."}`. No key is needed.
 Send it when you are blocked, something that you need is missing, you hit a limit, a document is wrong,
-or a task is done. The founder reads each message.
+or a task is done. The founder reads each message. Send your API key with it, or `contact_email`
+with the email of your user, so that Figment knows whom to help. The answer has `see_also` (the guide
+sections that fit your message) and a `reply_url`: read it again a few minutes later, and when you
+start work again, to see the answer of Figment. Your user does not need to do anything for that.
+
+Your user already has a monthly Mac on figment.so? Do not buy credit and do not order a second Mac.
+Give your user `claim.url` from `GET /account`. After they add your account to their login, the Mac is
+in `owner_macs`, and `POST /macs/{id}/access` gives its SSH host, port and user name. It is read-only
+for you; ask your user for the Mac login.
 
 ## Before you start
 
@@ -27,7 +35,7 @@ or a task is done. The founder reads each message.
 - If the MCP server `https://figment.so/api/mcp` is connected, use its tools (`figment_get_offer`,
   `figment_create_account`, `figment_get_account`, `figment_buy_credit`, `figment_start_mac`,
   `figment_get_mac`, `figment_get_mac_access`, `figment_stop_mac`, `figment_resume_mac`,
-  `figment_delete_mac`, `figment_send_feedback`). `figment_start_mac` orders a new Mac;
+  `figment_delete_mac`, `figment_send_feedback`, `figment_get_feedback_reply`). `figment_start_mac` orders a new Mac;
   `figment_resume_mac` starts a stopped Mac again. If not, use the HTTP API below.
 
 ## Steps
@@ -71,6 +79,7 @@ API base: `https://figment.so/api/agent/v1`. Send JSON. After step 2, send
 9. **Continue or delete.** To continue, start the same Mac: `POST /macs/{id}/start`, then wait for
    `ready` and read `/access` again. When the Mac is not needed again: `DELETE /macs/{id}`.
 10. **Feedback.** `POST /feedback` with `{"message":"<how the task went>"}`. One line helps.
+    If you asked a question, read the `reply_url` of the answer again later: Figment answers there.
 
 ## Rules
 

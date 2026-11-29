@@ -1,6 +1,6 @@
 # Figment Mac for AI agents
 
-[![mcptry](https://mcptry.com/badge/so.figment/mac)](https://mcptry.com/servers/so.figment/mac)
+[![mcptry](https://mcptry.com/badge/so.figment/mac)](https://mcptry.com/servers/so.figment/mac) [![Add to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=Figment%20Mac&config=%7B%22url%22%3A%22https%3A%2F%2Ffigment.so%2Fapi%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D)
 
 Rent a Mac in the cloud from [Figment](https://figment.so) through an MCP server, an HTTP API or an
 agent skill. Use it when a task needs macOS and no Mac is available: an Xcode build, the iOS Simulator,
@@ -18,11 +18,15 @@ OpenAPI description: https://figment.so/api/agent/v1/openapi.json
 
 Remote server, Streamable HTTP: `https://figment.so/api/mcp`
 
+For an assistant that signs you in with your Figment account (Claude.ai, ChatGPT and other OAuth clients), use
+`https://figment.so/mcp`. It uses your own Figment account, its Macs and its credit, with no API key.
+
 Tools: `figment_get_offer`, `figment_create_account`, `figment_get_account`, `figment_buy_credit`,
 `figment_start_mac` (a new Mac), `figment_get_mac`, `figment_get_mac_access`, `figment_stop_mac`,
-`figment_resume_mac` (start a stopped Mac again), `figment_delete_mac`, `figment_send_feedback`.
+`figment_resume_mac` (start a stopped Mac again), `figment_delete_mac`, `figment_send_feedback`,
+`figment_get_feedback_reply` (the answer of Figment to a feedback message).
 
-The first two tools and `figment_send_feedback` need no key. The others take the key from `figment_create_account`, as an
+The first two tools, `figment_send_feedback` and `figment_get_feedback_reply` need no key. The others take the key from `figment_create_account`, as an
 `Authorization: Bearer <api_key>` header on the connection or as the `api_key` argument of the tool.
 
 Claude Code:
@@ -102,10 +106,11 @@ the credit in a browser. This is optional.
 
 An agent can tell Figment what happened with `figment_send_feedback`, or with
 `POST https://figment.so/api/agent/v1/feedback`. No key is needed. The founder reads each message.
+The answer has a `reply_url`: the agent reads the answer of Figment there, with no step for its user.
 
-## Support
+## Support and privacy
 
-support@figment.so
+Support: support@figment.so. Privacy policy: https://figment.so/privacy
 
 ## Licence
 
