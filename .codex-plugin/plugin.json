@@ -1,7 +1,7 @@
 {
   "name": "figment-mac",
-  "version": "1.2.2",
-  "description": "Rent a Mac by the hour or day. An MCP server and two skills let AI agents on Linux or Windows order a Mac, build for iOS or macOS on it, and stop it.",
+  "version": "1.2.3",
+  "description": "A Mac in the cloud for AI agents. An MCP server and two skills let agents on Linux or Windows order a Mac, build for iOS or macOS on it, and stop it.",
   "author": {
     "name": "Figment",
     "email": "support@figment.so",
@@ -23,8 +23,8 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Figment Mac",
-    "shortDescription": "Rent a cloud Mac by the hour",
-    "longDescription": "When a task needs macOS and the agent runs on Linux or Windows, Figment Mac rents a Mac in US East by the hour or the day. The agent makes an account with one call, your user pays one Stripe link for prepaid credit, and the agent orders the Mac, connects over SSH, builds, brings the results back and stops the Mac. A new Apple Silicon Mac has Apple's Command Line Tools; Xcode needs a one-time Apple sign-in by your user.",
+    "shortDescription": "A cloud Mac for macOS work",
+    "longDescription": "When a task needs macOS and the agent runs on Linux or Windows, Figment Mac gives it a Mac in the cloud, in US East. The agent makes its own account with one call, orders a Mac, connects over SSH, builds, brings the results back and stops the Mac. A new Apple Silicon Mac has Apple's Command Line Tools; Xcode needs a one-time Apple sign-in.",
     "developerName": "Figment",
     "category": "Developer Tools",
     "capabilities": [
@@ -41,7 +41,6 @@
     ],
     "brandColor": "#111111",
     "composerIcon": "./logo.png",
-    "logo": "./logo.png",
-    "screenshots": []
+    "logo": "./logo.png"
   }
 }
