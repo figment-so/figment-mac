@@ -1,6 +1,6 @@
 {
   "name": "figment-mac",
-  "version": "1.2.4",
+  "version": "1.2.5",
   "description": "A Mac in the cloud for AI agents. An MCP server and two skills let agents on Linux or Windows order a Mac, build for iOS or macOS on it, and stop it.",
   "author": {
     "name": "Figment",
@@ -99,7 +99,7 @@
         "commerce_description": "One tool, figment_buy_credit, returns a Stripe Checkout link for prepaid Figment credit in US dollars. The person pays on the Stripe page, outside the chat; the tool itself charges nothing. Orders for an hourly or daily cloud Mac (figment_start_mac, figment_resume_mac) spend that credit. No other tool takes payment."
       },
       "publication": {
-        "release_notes": "Review test cases and a demo video for the plugin directory. The tools do not change."
+        "release_notes": "Review test cases, a demo video, and the MCP server declared as public (no sign-in). The tools do not change."
       }
     }
   }
