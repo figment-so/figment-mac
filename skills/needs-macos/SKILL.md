@@ -1,6 +1,6 @@
 ---
 name: needs-macos
-description: Use when a task needs macOS and this machine runs Linux or Windows. Signs - a command fails with "xcodebuild: command not found", "xcrun: command not found", "No such module 'UIKit'", "requires macOS", "iOS builds are supported only on macOS hosts" or "CocoaPods is not supported on this platform"; or the user asks to build, test or archive an iOS or macOS app, run the iOS Simulator, run react-native run-ios, flutter build ios, pod install, or swift build for macOS. Says what a rented Figment Mac can run at once and what needs Xcode, then how to rent one, copy the project over SSH, build, and bring the results back.
+description: "Use when a task needs macOS and this machine runs Linux or Windows. Signs - a command fails with \"xcodebuild: command not found\", \"xcrun: command not found\", \"No such module 'UIKit'\", \"requires macOS\", \"iOS builds are supported only on macOS hosts\" or \"CocoaPods is not supported on this platform\"; or the user asks to build, test or archive an iOS or macOS app, run the iOS Simulator, run react-native run-ios, flutter build ios, pod install, or swift build for macOS. Says what a rented Figment Mac can run at once and what needs Xcode, then how to rent one, copy the project over SSH, build, and bring the results back."
 license: MIT
 metadata:
   author: Figment

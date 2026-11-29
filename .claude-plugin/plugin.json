@@ -1,9 +1,9 @@
 {
   "name": "figment-mac",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Rent a Mac by the hour or day. An MCP server and two skills let AI agents on Linux or Windows order a Mac, build for iOS or macOS on it, and stop it.",
   "author": {
-    "name": "Figment",
+    "name": "Figment.so",
     "email": "support@figment.so",
     "url": "https://figment.so"
   },
@@ -19,5 +19,10 @@
     "cloud-mac",
     "mcp",
     "agents"
-  ]
+  ],
+  "icon": ".claude-plugin/icon.png",
+  "documentationUrl": "https://figment.so/agents.md",
+  "supportUrl": "mailto:support@figment.so",
+  "privacyPolicyUrl": "https://figment.so/privacy",
+  "termsOfServiceUrl": "https://figment.so/terms"
 }
