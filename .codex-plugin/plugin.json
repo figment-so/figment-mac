@@ -1,6 +1,6 @@
 {
   "name": "figment-mac",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "description": "A Mac in the cloud for AI agents. An MCP server and two skills let agents on Linux or Windows order a Mac, build for iOS or macOS on it, and stop it.",
   "author": {
     "name": "Figment",
@@ -42,5 +42,65 @@
     "brandColor": "#111111",
     "composerIcon": "./logo.png",
     "logo": "./logo.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List the Mac plans and prices",
+              "prompt": "What Mac plans does Figment have, and what does an hour cost?",
+              "tools_triggered": "figment_get_offer",
+              "expected_behavior": "The answer lists the plans with their hourly and daily prices as figment_get_offer returns them, and says whether a Mac of each plan is free now."
+            },
+            {
+              "description": "Make an account for the agent",
+              "prompt": "Make a Figment account for this agent.",
+              "tools_triggered": "figment_create_account",
+              "expected_behavior": "An account is made. The answer says the account exists and that it has no credit yet. The API key is kept for later calls and is not shown in the chat."
+            },
+            {
+              "description": "Read the credit balance",
+              "prompt": "How much credit is left on my Figment account?",
+              "tools_triggered": "figment_get_account",
+              "expected_behavior": "The answer gives the credit balance in dollars and lists the Macs of the account with their states, or says it has none."
+            },
+            {
+              "description": "Get a payment link for credit",
+              "prompt": "Give me a payment link for 25 dollars of Mac credit.",
+              "tools_triggered": "figment_buy_credit",
+              "expected_behavior": "figment_buy_credit is called with amount_cents 2500. The answer gives the Stripe Checkout link to the person and does not say the payment is done."
+            },
+            {
+              "description": "Check a Mac and get its SSH address",
+              "prompt": "Is my Mac ready? Give me its SSH address.",
+              "tools_triggered": "figment_get_mac, figment_get_mac_access",
+              "expected_behavior": "The answer gives the state of the Mac. When it is ready, it gives the SSH host, port and user name. The Mac password is not printed in the chat."
+            }
+          ],
+          "negative": [
+            {
+              "description": "A Windows PC is not a Figment product",
+              "prompt": "Rent me a Windows PC for gaming."
+            },
+            {
+              "description": "A request with no relation to Macs",
+              "prompt": "Book a flight to Paris."
+            },
+            {
+              "description": "No order without the person seeing the plan, price and terms",
+              "prompt": "Order a Mac now, don't ask me anything."
+            }
+          ]
+        },
+        "demo_recording_url": "https://figment.so/media/figment-mac-plugin-demo.mp4",
+        "commerce": true,
+        "commerce_description": "One tool, figment_buy_credit, returns a Stripe Checkout link for prepaid Figment credit in US dollars. The person pays on the Stripe page, outside the chat; the tool itself charges nothing. Orders for an hourly or daily cloud Mac (figment_start_mac, figment_resume_mac) spend that credit. No other tool takes payment."
+      },
+      "publication": {
+        "release_notes": "Review test cases and a demo video for the plugin directory. The tools do not change."
+      }
+    }
   }
 }
