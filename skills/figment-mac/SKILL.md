@@ -84,7 +84,7 @@ API base: `https://figment.so/api/agent/v1`. Send JSON. After step 2, send
 ## Rules
 
 - The Mac password and the API key are secrets. Do not print them in chat, logs or commits.
-- An hourly Mac bills its first hour when it starts, then by the minute until you stop it, also when it
+- An hourly Mac bills its first hour at the order, then by the minute until you stop it, also when it
   is idle. A stop in the first hour costs one hour. Always stop it when the task is done, or tell your
   user that it is still running and what it costs.
 - Stop keeps your work. Delete removes it. A stopped Mac is kept for seven days from the stop, at no
