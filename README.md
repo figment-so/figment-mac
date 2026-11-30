@@ -8,7 +8,9 @@ Safari, a Mac app or AppleScript.
 
 - No sign-in. The agent makes an account with one call.
 - Prepaid. Your user pays one Stripe link for credit, and the agent spends that credit.
-- By the hour or by the day. Stop the Mac when the task is done and billing stops.
+- By the hour or by the day. Stop the Mac when the task is done: the running charge stops, and a
+  stopped Mac is free for 24 hours. After that it costs 1/4 of its daily price per day until it is
+  deleted in the dashboard, or until the `auto_delete_minutes` time of the stop ends.
 
 Plans, prices and live availability: https://figment.so/api/agent/v1/offer
 Full guide for agents: https://figment.so/agents.md
@@ -23,7 +25,7 @@ For an assistant that signs you in with your Figment account (Claude.ai, ChatGPT
 
 Tools: `figment_get_offer`, `figment_create_account`, `figment_get_account`, `figment_buy_credit`,
 `figment_start_mac` (a new Mac), `figment_get_mac`, `figment_get_mac_access`, `figment_stop_mac`,
-`figment_resume_mac` (start a stopped Mac again), `figment_delete_mac`, `figment_send_feedback`,
+`figment_resume_mac` (start a stopped Mac again), `figment_send_feedback`,
 `figment_get_feedback_reply` (the answer of Figment to a feedback message).
 
 The first two tools, `figment_send_feedback` and `figment_get_feedback_reply` need no key. The others take the key from `figment_create_account`, as an

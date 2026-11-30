@@ -35,7 +35,7 @@ for you; ask your user for the Mac login.
 - If the MCP server `https://figment.so/api/mcp` is connected, use its tools (`figment_get_offer`,
   `figment_create_account`, `figment_get_account`, `figment_buy_credit`, `figment_start_mac`,
   `figment_get_mac`, `figment_get_mac_access`, `figment_stop_mac`, `figment_resume_mac`,
-  `figment_delete_mac`, `figment_send_feedback`, `figment_get_feedback_reply`). `figment_start_mac` orders a new Mac;
+  `figment_send_feedback`, `figment_get_feedback_reply`). `figment_start_mac` orders a new Mac;
   `figment_resume_mac` starts a stopped Mac again. If not, use the HTTP API below.
 
 ## Steps
@@ -74,10 +74,16 @@ API base: `https://figment.so/api/agent/v1`. Send JSON. After step 2, send
    public key to `~/.ssh/authorized_keys` on the Mac, then use the key. An `ssh_public_key` sent with
    the order is not installed on the Mac. The guide has commands that do not print the password
    ("Use SSH from an agent").
-8. **Stop.** `POST /macs/{id}/stop` when you pause or the task is done. Billing stops. The Mac and
-   your work are kept for seven days. Tell your user the cost from `spent_cents`.
-9. **Continue or delete.** To continue, start the same Mac: `POST /macs/{id}/start`, then wait for
-   `ready` and read `/access` again. When the Mac is not needed again: `DELETE /macs/{id}`.
+8. **Stop.** `POST /macs/{id}/stop` when you pause or the task is done. The running charge stops.
+   The Mac and your work are kept. The first 24 hours after the stop are free. After that, the
+   stopped Mac costs 1/4 of its daily price for each day (`storage.price_per_day_cents`), from
+   credit, until your user deletes it in the dashboard. To have it deleted later by itself, send
+   `{"auto_delete_minutes": N}` with the stop: `0` deletes it when the free 24 hours end, at no
+   charge. Tell your user the cost from `spent_cents`.
+9. **Continue.** To continue, start the same Mac: `POST /macs/{id}/start`, then wait for `ready`
+   and read `/access` again. When your user will not need the Mac again, stop it with
+   `auto_delete_minutes: 0`. The API cannot delete a Mac: only your user can, in the dashboard
+   (`links.manage` in the offer).
 10. **Feedback.** `POST /feedback` with `{"message":"<how the task went>"}`. One line helps.
     If you asked a question, read the `reply_url` of the answer again later: Figment answers there.
 
@@ -87,14 +93,18 @@ API base: `https://figment.so/api/agent/v1`. Send JSON. After step 2, send
 - An hourly Mac bills its first hour at the order, then by the minute until you stop it, also when it
   is idle. A stop in the first hour costs one hour. Always stop it when the task is done, or tell your
   user that it is still running and what it costs.
-- Stop keeps your work. Delete removes it. A stopped Mac is kept for seven days from the stop, at no
-  charge, then deleted. Each stop starts a new seven days.
+- Stop keeps your work. A stopped Mac is free for 24 hours from each stop. Then it costs 1/4 of its
+  daily price per day from credit, until your user deletes it in the dashboard or its
+  `auto_delete_minutes` time ends. `delete_at` on the Mac says when it is deleted (null: not
+  before your user deletes it). Ask your user before you keep a Mac stopped for longer than a day.
+- If the credit cannot pay a stopped Mac's day, the Mac is deleted 24 hours later. Figment emails
+  your user before that.
 - To continue work, start the stopped Mac again (`POST /macs/{id}/start`). Do not order a new Mac to
   continue your work: a new Mac does not have your files. `can_start` and `start_before` on the Mac
   say if and until when it can start.
 - A start is charged when the Mac runs again. Hourly: inside an hour that is paid it costs nothing
   more; after it, a new first hour. Daily: inside the paid day it costs nothing; after it, a new day.
-- `DELETE /macs/{id}` deletes the Mac and its data at once. It cannot be undone.
+- The API and the MCP tools cannot delete a Mac. Your user deletes a Mac in the dashboard.
 - If an order answers `402 credit_required`, buy credit and send the same order again with the same
   `Idempotency-Key`.
 - If an order answers `not_available_now`, tell your user. On `intel-vm`, send `allow_wait: true` only

@@ -10,8 +10,10 @@ not found", "requires macOS", "No such module 'UIKit'", or a request to build fo
   Apple sign-in by your user.
 - Steps: `figment_create_account` (keep the `api_key` secret), `figment_buy_credit` (your user pays the
   link), `figment_start_mac`, `figment_get_mac` until `ready`, `figment_get_mac_access`, then SSH.
-- `figment_stop_mac` keeps the Mac and its files and stops billing; `figment_resume_mac` starts the same
-  Mac again. `figment_delete_mac` removes the Mac and its data at once.
+- `figment_stop_mac` keeps the Mac and its files and stops the running charge. The first 24 hours are
+  free, then 1/4 of the daily price per day until the user deletes the Mac in the dashboard
+  (`auto_delete_minutes: 0` on the stop deletes it when the free day ends). `figment_resume_mac`
+  starts the same Mac again. No tool deletes a Mac.
 - The skills in `skills/figment-mac` and `skills/needs-macos` have the full steps. Guide:
   https://figment.so/agents.md
 - Never print the Mac password or the API key.
