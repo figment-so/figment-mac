@@ -1,7 +1,7 @@
 {
   "name": "figment-mac-status",
-  "version": "1.4.0",
-  "description": "Check Figment Mac rental status, usage costs, credit and scheduled deletion dates.",
+  "version": "1.5.0",
+  "description": "Start, open and stop existing Figment Macs and check usage costs.",
   "author": {
     "name": "Figment",
     "email": "support@figment.so",
@@ -19,12 +19,13 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Figment Mac",
-    "shortDescription": "Check Mac status and costs",
-    "longDescription": "Check the state of existing Figment Mac rentals. Compare metered costs, check remaining credit and see scheduled deletion dates. Connect your Figment account or try fictional sample Macs. Access is read-only.",
+    "shortDescription": "Manage your Figment Macs",
+    "longDescription": "Check the status, costs and deletion dates of existing Figment Macs. Open a Mac in your dashboard. Review the rate before restarting a stopped Mac with available credit or paid time. Stop a Mac after confirming its deletion schedule.",
     "developerName": "Figment",
     "category": "Developer Tools",
     "capabilities": [
-      "Read"
+      "Read",
+      "Write"
     ],
     "websiteURL": "https://figment.so/mac-hosting",
     "supportURL": "https://figment.so/privacy#chatgpt-mac",
@@ -32,8 +33,8 @@
     "termsOfServiceURL": "https://figment.so/terms",
     "defaultPrompt": [
       "Which Figment Macs do I have?",
-      "How much have I spent on each Figment Mac?",
-      "Which Figment Mac is scheduled for deletion and when?"
+      "How much would it cost to restart my stopped Mac?",
+      "Open my running Mac in the dashboard."
     ],
     "brandColor": "#111111",
     "composerIcon": "./logo.png",
@@ -45,34 +46,34 @@
         "test_cases": {
           "positive": [
             {
-              "description": "List rentals",
+              "description": "List Macs",
               "prompt": "Which Figment Macs do I have?",
               "tools_triggered": "figment_list_macs",
-              "expected_behavior": "Identify two fictional rentals. The hourly Apple Silicon Mac is provisioning. The daily Intel Mac is stopped."
+              "expected_behavior": "On a fresh connection, show two fictional hourly Macs. The 4 GB Mac is ready and the 8 GB Mac is stopped."
             },
             {
-              "description": "Filter by state",
-              "prompt": "Which of my Figment Macs are stopped?",
-              "tools_triggered": "figment_list_macs",
-              "expected_behavior": "Filter by stopped. Return only the daily Intel sample Mac."
-            },
-            {
-              "description": "Check available credit",
-              "prompt": "How much Mac credit do I have left?",
-              "tools_triggered": "figment_get_balance",
-              "expected_behavior": "Report no available sample credit ($0.00). Do not offer a purchase."
-            },
-            {
-              "description": "Compare usage",
-              "prompt": "How much have I spent on each Figment Mac?",
+              "description": "Check usage and dates",
+              "prompt": "What have I spent on each Mac and when do the disks expire?",
               "tools_triggered": "figment_get_mac",
-              "expected_behavior": "Report $1.50 on the hourly sample and $9.00 on the daily sample."
+              "expected_behavior": "On a fresh connection, report $0.40 and $0.80 of simulated use. Only the stopped 8 GB Mac has a deletion date, January 15, 2030 at 12:00 UTC."
             },
             {
-              "description": "Check retention",
-              "prompt": "Which Figment Mac is scheduled for deletion and when?",
-              "tools_triggered": "figment_get_mac",
-              "expected_behavior": "The stopped Intel sample has a scheduled deletion on January 15, 2030 at 12:00 UTC. The other sample has no scheduled date."
+              "description": "Open a Mac",
+              "prompt": "Open my 4 GB Mac in Figment.",
+              "tools_triggered": "figment_open_mac",
+              "expected_behavior": "Return the Figment page for the fictional 4 GB Mac. It has no remote desktop. Personal pages require sign-in."
+            },
+            {
+              "description": "Resume an existing Mac",
+              "prompt": "Start my stopped 8 GB Mac. Show me the cost first.",
+              "tools_triggered": "figment_start_mac",
+              "expected_behavior": "Show 8 GB and $0.80 per hour. Wait for explicit confirmation. On approval start the same fictional Mac once, leaving $0.20 of sample credit."
+            },
+            {
+              "description": "Stop with a warning",
+              "prompt": "Stop my 4 GB Mac. What will happen to the disk?",
+              "tools_triggered": "figment_stop_mac",
+              "expected_behavior": "Warn that the Mac and disk will be deleted 24 hours after stopping unless restarted. Wait for confirmation. On approval show the scheduled UTC date."
             }
           ],
           "negative": [
@@ -90,12 +91,12 @@
             }
           ]
         },
-        "demo_recording_url": "https://figment.so/media/figment-mac-chatgpt-140.mp4",
+        "demo_recording_url": "https://figment.so/media/figment-mac-chatgpt-150.mp4",
         "commerce": false,
-        "commerce_description": "Read-only access to existing rentals. No transactions or payment links."
+        "commerce_description": "Existing rentals only. No new orders, credit purchases, subscriptions or checkout links."
       },
       "publication": {
-        "release_notes": "Use sample Macs and select Allow to test all three reads. No credentials needed. Removed purchases and checkout links. OAuth replaces account creation and key exchange. No login inputs or access secrets. Removed stop, pending reply changes and feedback submissions. No emails or routine reports are collected. All tools declare four annotations. Manual deletion of a Mac and disk requires dashboard confirmation. Account deletion instructions are in Privacy."
+        "release_notes": "Existing rentals only. No credit purchases or payment links. OAuth replaces Mac password inputs and account creation. Results exclude access secrets and API keys. Start and Stop require confirmation. Both flag irreversible effects, including scheduled deletion on stop. Feedback retrieval, contact email collection and automatic reporting are absent. Manual deletion requires Your Macs, Mac menu, Delete, then Delete Mac. See Privacy for data and account removal."
       }
     }
   }
