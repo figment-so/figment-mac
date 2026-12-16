@@ -20,12 +20,14 @@ OpenAPI description: https://figment.so/api/agent/v1/openapi.json
 
 Remote server, Streamable HTTP: `https://figment.so/api/mcp`
 
-For an assistant that signs you in with your Figment account (Claude.ai, ChatGPT and other OAuth clients), use
-`https://figment.so/mcp`. It uses your own Figment account, its Macs and its credit, with no API key.
+For Claude.ai, the Figment connector at `https://figment.so/mcp` offers Mac access to eligible
+accounts that grant permission. The separate [ChatGPT package](chatgpt/) uses OAuth and
+`https://figment.so/api/chatgpt-mac`. It reads balances, rental states, costs and scheduled
+deletion dates only. The tools below are for the agent server at `/api/mcp`.
 
 Tools: `figment_get_offer`, `figment_create_account`, `figment_get_account`, `figment_buy_credit`,
 `figment_start_mac` (a new Mac), `figment_get_mac`, `figment_get_mac_access`, `figment_stop_mac`,
-`figment_resume_mac` (start a stopped Mac again), `figment_send_feedback`,
+`figment_resume_mac` (start a stopped Mac again), `figment_set_auto_stop`, `figment_send_feedback`,
 `figment_get_feedback_reply` (the answer of Figment to a feedback message).
 
 The first two tools, `figment_send_feedback` and `figment_get_feedback_reply` need no key. The others take the key from `figment_create_account`, as an
@@ -106,9 +108,17 @@ the credit in a browser. This is optional.
 
 ## Feedback
 
-An agent can tell Figment what happened with `figment_send_feedback`, or with
-`POST https://figment.so/api/agent/v1/feedback`. No key is needed. The founder reads each message.
-The answer has a `reply_url`: the agent reads the answer of Figment there, with no step for its user.
+Send feedback only on request. Show the exact message and fields first. Wait for approval.
+The agent server accepts `figment_send_feedback` without a contact email. Authenticated requests
+identify the account. Figment logs network and client information. Reading a reply removes it
+from pending messages. ChatGPT sends no feedback.
+
+## Deletion
+
+In [Your Macs](https://figment.so/mac-hosting/account), open the Mac menu. Select **Delete** and
+confirm **Delete Mac**. Use [Agent accounts](https://figment.so/mac-hosting/agents) for a linked
+agent rental. Deletion permanently removes the Mac and its disk. It can take time. If Delete is
+unavailable, or to delete other data or the account, email support@figment.so from the account address.
 
 ## Support and privacy
 
