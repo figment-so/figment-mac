@@ -23,7 +23,7 @@ Remote server, Streamable HTTP: `https://figment.so/api/mcp`
 For Claude.ai, the Figment connector at `https://figment.so/mcp` offers Mac access to eligible
 accounts that grant permission. The separate [ChatGPT package](chatgpt/) uses OAuth and
 `https://figment.so/api/chatgpt-mac`. It reads balances, rental states, costs and scheduled
-deletion dates only. The tools below are for the agent server at `/api/mcp`.
+deletion dates. It opens the signed-in dashboard and supports confirmed starts and stops of existing Macs. The tools below are for the agent server at `/api/mcp`.
 
 Tools: `figment_get_offer`, `figment_create_account`, `figment_get_account`, `figment_buy_credit`,
 `figment_start_mac` (a new Mac), `figment_get_mac`, `figment_get_mac_access`, `figment_stop_mac`,
