@@ -9,7 +9,8 @@
             "authorizationUrl": "https://figment.so/mac-hosting/connect/chatgpt",
             "tokenUrl": "https://figment.so/api/chatgpt-oauth/token",
             "registrationUrl": "https://figment.so/api/chatgpt-oauth/register",
-            "client": { "mode": "dcr" }
+            "client": { "mode": "dcr" },
+            "baseScopes": ["macs:read", "macs:power"]
           }
         }
       }
