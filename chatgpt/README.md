@@ -1,6 +1,7 @@
 # Figment Mac for ChatGPT
 
 Run `node chatgpt/build.mjs` from the repository root with Node 20 and zip installed.
+The package ID is `figment-mac-status`. OpenAI binds the MCP URL to this ID.
 The ZIP contains only the ChatGPT manifest, MCP configuration and logo. The root package
 remains the agent connector for other clients.
 
