@@ -14,6 +14,7 @@ const servers = read('.mcp.json').mcpServers;
 assert.deepEqual(Object.keys(servers), ['figment']);
 assert.equal(servers.figment.url, 'https://figment.so/api/chatgpt-mac');
 assert.equal(servers.figment.extensions['com.openai'].auth.type, 'oauth');
+assert.deepEqual(servers.figment.extensions['com.openai'].auth.baseScopes, ['macs:read', 'macs:power']);
 assert.equal(plugin.mcpServers, './.mcp.json');
 assert.equal(plugin.skills, undefined);
 const { review } = plugin.extensions['com.openai'];

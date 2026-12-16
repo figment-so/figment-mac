@@ -1,6 +1,6 @@
 {
   "name": "figment-mac-status",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "Start, open and stop existing Figment Macs and check usage costs.",
   "author": {
     "name": "Figment",

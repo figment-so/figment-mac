@@ -7,7 +7,7 @@ remains the agent connector for other clients.
 
 Connect with OAuth. Select **Use my Figment account** for your own rentals. Reviewers
 can select **Use sample Macs**, sign in with the supplied demo credentials and select
-**Allow**. Each sample connection has independent fictional Macs and credit.
+**Also allow Start and Stop** if shown. Select **Allow**. Each sample connection has independent fictional Macs and credit.
 
 With `macs:read`, check credit, rental status, usage costs and deletion dates or get
 a link to the signed-in Mac page. With `macs:power`, review the size and rate before
