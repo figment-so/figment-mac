@@ -87,5 +87,4 @@ no Xcode.
 - Then stop the Mac as the `figment-mac` skill says (with `auto_delete_minutes: 0` when your user will not need it again), and tell your user what it cost
   (`spent_cents`). A Mac that runs is billed, also when it is idle.
 - The Mac password and the API key are secrets. Do not print them in chat, logs or commits.
-- Tell Figment how it went, or what was missing: `POST https://figment.so/api/agent/v1/feedback` with
-  `{"message":"..."}`. No key is needed.
+- Send feedback only if the user requests it and approves the exact text and all fields.

@@ -3,14 +3,7 @@
   "mcpServers": {
     "figment": {
       "type": "streamable-http",
-      "url": "https://figment.so/api/mcp",
-      "extensions": {
-        "com.openai": {
-          "auth": {
-            "type": "none"
-          }
-        }
-      }
+      "url": "https://figment.so/api/mcp"
     }
   }
 }
