@@ -1,5 +1,5 @@
 {
-  "name": "figment-mac",
+  "name": "figment-mac-status",
   "version": "1.4.0",
   "description": "Check Figment Mac rental status, usage costs, credit and scheduled deletion dates.",
   "author": {
