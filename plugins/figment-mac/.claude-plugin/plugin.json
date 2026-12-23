@@ -1,0 +1,38 @@
+{
+  "name": "figment-mac",
+  "version": "1.4.0",
+  "description": "Rent a Mac by the hour or day. An MCP server and two skills let AI agents on Linux or Windows order a Mac, build for iOS or macOS on it, and stop it. Pay as you go from prepaid credit. The first credit payment is at least $25, also when the Mac costs less.",
+  "author": {
+    "name": "Figment.so",
+    "email": "support@figment.so",
+    "url": "https://figment.so"
+  },
+  "homepage": "https://figment.so/agents.md",
+  "repository": "https://github.com/figment-so/figment-mac",
+  "license": "MIT",
+  "keywords": [
+    "mac",
+    "macos",
+    "xcode",
+    "ios",
+    "ios-simulator",
+    "cloud-mac",
+    "mcp",
+    "agents"
+  ],
+  "icon": ".claude-plugin/icon.png",
+  "documentationUrl": "https://figment.so/agents.md",
+  "supportUrl": "mailto:support@figment.so",
+  "privacyPolicyUrl": "https://figment.so/privacy",
+  "termsOfServiceUrl": "https://figment.so/terms",
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "Figment API key (optional)",
+      "description": "Leave this empty if you have no key: the agent can make an account, and it uses the key of that account. Paste a key only to use an existing Figment agent account.",
+      "sensitive": true,
+      "required": false,
+      "default": ""
+    }
+  }
+}

@@ -8,7 +8,7 @@ Figment Mac is a remote MCP server. There is nothing to download or build.
      (some clients name the type `streamable-http`; `mcp.json` in this repository uses that name).
 2. No API key is needed to connect. Call the tool `figment_get_offer` to check the connection. It returns
    three Mac plans with prices.
-3. The tool `figment_create_account` returns an `api_key`. Store it as a secret named `FIGMENT_API_KEY`.
+3. The tool `figment_create_account` returns an `api_key`. Keep it in the secret store of your client.
    Then either add the header `Authorization: Bearer <api_key>` to the MCP server config, or pass
    `api_key` to each tool. Never write the key into a file that is committed.
 4. Do not order a Mac during setup. Ordering costs money and needs the user's agreement.
