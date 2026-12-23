@@ -8,12 +8,14 @@ not found", "requires macOS", "No such module 'UIKit'", or a request to build fo
   from memory.
 - A new Apple Silicon Mac has Apple's Command Line Tools (`git`, `clang`, `swift`). Xcode needs a one-time
   Apple sign-in by your user.
-- Steps: `figment_create_account` (keep the `api_key` secret), `figment_buy_credit` (your user pays the
-  link), `figment_start_mac`, `figment_get_mac` until `ready`, `figment_get_mac_access`, then SSH.
-- `figment_stop_mac` keeps the Mac and its files and stops the running charge. The first 24 hours are
-  free, then 1/4 of the daily price per day until the user deletes the Mac in the dashboard
-  (`auto_delete_minutes: 0` on the stop deletes it when the free day ends). `figment_resume_mac`
-  starts the same Mac again. No tool deletes a Mac.
+- Pay as you go from prepaid credit. The first credit payment is at least $25, also when the Mac costs less.
+  Tell your user before they pay: `pay_as_you_go.say_to_your_user` in the offer has the sentence.
+- Steps: `figment_create_account` (keep the `api_key` secret), `figment_get_account` (give your user
+  `claim.url`: they add credit and set your spending limit), `figment_start_mac`, `figment_get_mac` until `ready`, `figment_get_mac_access`, then SSH.
+- `figment_stop_mac` stops the running charge. New agent VMs and their files expire after 24 hours.
+  For paid storage set `retain_past_24_hours: true` with the user's approval. The first day is free.
+  Each later day costs 1/4 of the daily price. Check `delete_at`. Use `figment_resume_mac` before
+  the deadline to restart the same Mac.
 - The skills in `skills/figment-mac` and `skills/needs-macos` have the full steps. Guide:
   https://figment.so/agents.md
 - Never print the Mac password or the API key.

@@ -84,7 +84,7 @@ no Xcode.
 ## 7. Finish
 
 - Copy back the files that you need first.
-- Then stop the Mac as the `figment-mac` skill says (with `auto_delete_minutes: 0` when your user will not need it again), and tell your user what it cost
+- Then stop the Mac as the `figment-mac` skill says (new agent VMs expire after 24 hours unless you request paid storage with your user’s approval), and tell your user what it cost
   (`spent_cents`). A Mac that runs is billed, also when it is idle.
 - The Mac password and the API key are secrets. Do not print them in chat, logs or commits.
 - Send feedback only if the user requests it and approves the exact text and all fields.

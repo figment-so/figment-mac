@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "so.figment/mac",
   "title": "Figment Mac hosting",
-  "description": "Rent a Mac by the hour or day. An MCP server and a skill let AI agents order, use and stop it.",
-  "version": "1.0.1",
+  "description": "Rent a Mac by the hour or day. Pay as you go from prepaid credit; first payment from $25.",
+  "version": "1.0.2",
   "websiteUrl": "https://figment.so/agents.md",
   "icons": [
     {
@@ -38,5 +38,22 @@
         }
       ]
     }
-  ]
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "about": "Figment rents Macs in the cloud by the hour, day or month, and connects AI agents to your own iMessage, SMS, Contacts, Notes and Reminders with no Mac at home.",
+      "keywords": [
+        "mac",
+        "macos",
+        "cloud mac",
+        "mac vm",
+        "xcode",
+        "ios simulator",
+        "ssh",
+        "mac mini",
+        "hourly",
+        "pay as you go"
+      ]
+    }
+  }
 }
