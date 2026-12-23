@@ -2,19 +2,29 @@
 
 [![mcptry](https://mcptry.com/badge/so.figment/mac)](https://mcptry.com/servers/so.figment/mac) [![Add to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=Figment%20Mac&config=%7B%22url%22%3A%22https%3A%2F%2Ffigment.so%2Fapi%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D)
 
-Rent a Mac in the cloud from [Figment](https://figment.so) through an MCP server, an HTTP API or an
+Figment rents Macs in the cloud by the hour, day or month, and connects AI agents to your own iMessage, SMS, Contacts, Notes and Reminders with no Mac at home.
+
+This plugin is for the Macs. Rent a Mac in the cloud from [Figment](https://figment.so) through an MCP server, an HTTP API or an
 agent skill. Use it when a task needs macOS and no Mac is available: an Xcode build, the iOS Simulator,
 Safari, a Mac app or AppleScript.
 
 - No sign-in. The agent makes an account with one call.
-- Prepaid. Your user pays one Stripe link for credit, and the agent spends that credit.
-- By the hour or by the day. Stop the Mac when the task is done: the running charge stops, and a
-  stopped Mac is free for 24 hours. After that it costs 1/4 of its daily price per day until it is
-  deleted in the dashboard, or until the `auto_delete_minutes` time of the stop ends.
+- Pay as you go from prepaid credit. The first credit payment is at least $25, also when the Mac costs less.
+  `pay_as_you_go` in the offer says what it buys. Unused credit stays on the account and is not refundable.
+- Stop the Mac when the task is done. New agent VMs expire 24 hours after an explicit stop.
+  To keep the disk longer, send `retain_past_24_hours: true` or set `auto_delete_minutes`.
+  After the free day, each storage day costs 1/4 of the daily price. Check `delete_at`.
 
 Plans, prices and live availability: https://figment.so/api/agent/v1/offer
 Full guide for agents: https://figment.so/agents.md
 OpenAPI description: https://figment.so/api/agent/v1/openapi.json
+
+## Apple Connect: your own iMessage, SMS, Contacts, Notes and Reminders
+
+Apple Connect is a separate hosted MCP server: `https://figment.so/api/icloud/mcp` (Streamable HTTP, OAuth).
+It is in the MCP Registry as `so.figment/apple-connect`. Agents can read, search and, with your permission,
+send iMessage, SMS and RCS. Contacts, Notes and Reminders are read only. No Mac at home is needed.
+Guide: https://figment.so/icloud/agents.md . Price and setup: https://figment.so/icloud
 
 ## MCP server
 
@@ -98,13 +108,13 @@ over SSH, copies the files back and ends the Mac, also when the job fails or is 
 
 1. Reads the offer and chooses a plan.
 2. Makes an account and keeps the API key secret.
-3. Asks its user to pay a Stripe link for credit (at least the first-purchase minimum in the offer).
+3. Tells its user the minimum first payment, then gives them the claim link. The user adds credit and
+   sets a spending limit for the agent. An agent that no user linked can give a Stripe payment link.
 4. Orders a Mac and waits until its state is `ready`. Setup is not instant.
 5. Reads the SSH host and port, a one-time browser console link, and the Mac login when it is available.
 6. Stops the Mac when the task is done.
 
-The user can sign in on figment.so later, with the claim link the agent gives them, to see the Macs and
-the credit in a browser. This is optional.
+With the claim link, the user also sees the Macs and the credit in a browser.
 
 ## Feedback
 

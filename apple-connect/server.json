@@ -1,0 +1,54 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "so.figment/apple-connect",
+  "title": "Figment Apple Connect: hosted iMessage MCP",
+  "description": "Hosted iMessage, SMS, RCS, iCloud Contacts, Notes and Reminders. No Mac at home. $39 a month.",
+  "version": "1.0.0",
+  "websiteUrl": "https://figment.so/imessage-mcp",
+  "icons": [
+    {
+      "src": "https://figment.so/logo-256.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "256x256"
+      ]
+    },
+    {
+      "src": "https://figment.so/favicon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "128x128"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://figment.so/api/icloud/mcp"
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "about": "Figment rents Macs in the cloud by the hour, day or month, and connects AI agents to your own iMessage, SMS, Contacts, Notes and Reminders with no Mac at home.",
+      "price": "$39 a month for each Apple Account",
+      "works_today": "Read, search and send iMessage, SMS and RCS with the permission of the person. Contacts, Notes and Reminders are read only.",
+      "guide": "https://figment.so/icloud/agents.md",
+      "start": "https://figment.so/icloud/start",
+      "keywords": [
+        "imessage",
+        "sms",
+        "rcs",
+        "icloud",
+        "contacts",
+        "notes",
+        "reminders",
+        "apple",
+        "messages",
+        "hosted",
+        "remote mcp",
+        "oauth",
+        "no mac at home"
+      ]
+    }
+  }
+}
