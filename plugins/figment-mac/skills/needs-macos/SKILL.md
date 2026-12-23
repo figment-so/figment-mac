@@ -54,25 +54,25 @@ of logs: "Use SSH from an agent" in `https://figment.so/agents.md`.
 
 ## 5. Copy the project, build, bring the results back
 
-After the key is installed (`HOST`, `PORT`, `MAC_USER`, `key` and `known_hosts` as in the guide):
+Here `rented-mac` is the SSH name of the Mac, with the address, port and user name of the access call and the
+options of the guide section "Use SSH from an agent":
 
 ```bash
-mac() { ssh -i key -o IdentitiesOnly=yes -o BatchMode=yes -o UserKnownHostsFile="$PWD/known_hosts" -p "$PORT" "$MAC_USER@$HOST" "$@"; }
-tar -czf - --exclude=.git --exclude=node_modules -C /path/to/project . | mac 'mkdir -p ~/work && tar -xzf - -C ~/work'
-mac 'cd ~/work && swift build -c release'
-mkdir -p mac-output && mac 'cd ~/work && tar -czf - .build/release' | tar -xzf - -C mac-output
+tar -czf - --exclude=.git --exclude=node_modules -C /path/to/project . | ssh rented-mac 'mkdir -p work && tar -xzf - -C work'
+ssh rented-mac 'cd work && swift build -c release'
+mkdir -p mac-output && ssh rented-mac 'cd work && tar -czf - .build/release' | tar -xzf - -C mac-output
 ```
 
 With Xcode installed:
 
 ```bash
-mac 'xcrun simctl list devices available'
-mac 'cd ~/work && xcodebuild -scheme App -destination "generic/platform=iOS Simulator" CODE_SIGNING_ALLOWED=NO build'
-mac 'cd ~/work && xcodebuild test -scheme App -destination "platform=iOS Simulator,name=<a device from the list>"'
+ssh rented-mac 'xcrun simctl list devices available'
+ssh rented-mac 'cd work && xcodebuild -scheme App -destination "generic/platform=iOS Simulator" CODE_SIGNING_ALLOWED=NO build'
+ssh rented-mac 'cd work && xcodebuild test -scheme App -destination "platform=iOS Simulator,name=<a device from the list>"'
 ```
 
 - `xcodebuild -downloadPlatform iOS` gets the iOS platform when the Simulator is missing.
-- Look at the free disk space before a large install: `mac 'df -h /'`.
+- Look at the free disk space before a large install: `ssh rented-mac 'df -h /'`.
 - Send the build log back with the results when a build fails.
 
 ## 6. In CI
