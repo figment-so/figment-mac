@@ -1,6 +1,6 @@
 {
   "name": "figment-mac",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "A Mac in the cloud for AI agents. An MCP server and two skills let agents on Linux or Windows order a Mac, build for iOS or macOS on it, and stop it. Pay as you go from prepaid credit. The first credit payment is at least $25, also when the Mac costs less.",
   "author": {
     "name": "Figment",

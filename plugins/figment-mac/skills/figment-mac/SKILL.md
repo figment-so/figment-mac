@@ -58,11 +58,11 @@ for you; ask your user for the Mac login. If the Mac is not there, read `owner_m
 ## Steps
 
 API base: `https://figment.so/api/agent/v1`. Send JSON. After step 2, send
-`Authorization: Bearer YOUR_API_KEY` with the key of that account.
+the key of that account as a bearer token in the `Authorization` header.
 
 1. **Prices.** `GET /offer`. Choose a plan id. Check `available_now`.
 2. **Account.** If you have no Figment API key yet: `POST /accounts` with `{"agent_name":"<your name>"}`.
-   Save `api_key` where it stays secret (a secret store, never a commit).
+   The answer has `api_key` one time. Keep it private and never commit it.
    Make one account and use it again. Do not make an account for each task.
 3. **Credit.** `GET /account`. If `credit_cents` is too low, first tell your user the minimum first
    payment. Then give them `claim.url`. They sign in, add credit at `https://figment.so/mac-hosting/billing`
@@ -91,9 +91,8 @@ API base: `https://figment.so/api/agent/v1`. Send JSON. After step 2, send
    port and user name, a one-time link to the Mac screen in a browser, and the Mac login when it is
    available.
 7. **Work.** Connect with SSH (`ssh -p <port> <username>@<host>`) and the Mac password, or open the
-   console link in a browser. To sign in with a key, sign in one time with the password, add your
-   public key to `~/.ssh/authorized_keys` on the Mac, then use the key. An `ssh_public_key` sent with
-   the order is not installed on the Mac. The guide has commands that do not print the password
+   console link in a browser. An `ssh_public_key` sent with the order is not
+   installed on the Mac. The guide has the steps for a key, and commands that do not print the password
    ("Use SSH from an agent").
 8. **Stop.** `POST /macs/{id}/stop` when you pause or the task is done. The running charge stops.
    Save needed files before stopping. For new agent VMs, the default is permanent deletion 24 hours
