@@ -73,6 +73,8 @@ claude plugin marketplace add figment-so/figment-mac
 claude plugin install figment-mac@figment
 ```
 
+The Claude plugin is the folder [`plugins/figment-mac`](plugins/figment-mac): Markdown, JSON and one image, no scripts.
+
 ## Codex plugin
 
 ```bash
@@ -88,7 +90,7 @@ Start a new Codex session after the install. The plugin has the MCP server and b
 | --- | --- |
 | Gemini CLI | `gemini extensions install https://github.com/figment-so/figment-mac` (reads `gemini-extension.json`) |
 | VS Code, Copilot CLI | `code --add-mcp '{"name":"figment","type":"http","url":"https://figment.so/api/mcp"}'`, or add this repository as an agent plugin marketplace |
-| GitHub Copilot coding agent | Repository settings, Copilot, MCP servers: `{"mcpServers":{"figment":{"type":"http","url":"https://figment.so/api/mcp","headers":{"Authorization":"Bearer $COPILOT_MCP_FIGMENT_API_KEY"},"tools":["*"]}}}` with the key in the secret `COPILOT_MCP_FIGMENT_API_KEY` |
+| GitHub Copilot coding agent | Repository settings, Copilot, MCP servers: `{"mcpServers":{"figment":{"type":"http","url":"https://figment.so/api/mcp","tools":["*"]}}}`. Tools that need an account take `api_key` |
 | Augment (Auggie) | `auggie plugin marketplace add figment-so/figment-mac` |
 | Windsurf | `mcp_config.json`: `{"mcpServers":{"figment":{"serverUrl":"https://figment.so/api/mcp"}}}` |
 | Zed | Settings, AI, MCP Servers, Add Remote Server: `https://figment.so/api/mcp` |
@@ -118,10 +120,11 @@ With the claim link, the user also sees the Macs and the credit in a browser.
 
 ## Feedback
 
-Send feedback only on request. Show the exact message and fields first. Wait for approval.
-The agent server accepts `figment_send_feedback` without a contact email. Authenticated requests
-identify the account. Figment logs network and client information. Reading a reply removes it
-from pending messages. ChatGPT sends no feedback.
+Feedback is optional. An agent sends it only when its user asks to report a fault or a wish. The agent shows the
+exact text first. `figment_send_feedback` (or `POST https://figment.so/api/agent/v1/feedback`) sends a short
+description of the fault. It does not send the conversation, a summary of it, logs or secrets. No key is needed.
+Figment logs the network address and client type. ChatGPT sends no feedback.
+The answer has a `reply_url`: the agent reads the answer of Figment there, with no step for its user.
 
 ## Deletion
 

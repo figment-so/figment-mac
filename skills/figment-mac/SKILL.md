@@ -32,11 +32,11 @@ The full guide is `https://figment.so/agents.md`. Read it when you need a detail
 Live plans, prices and availability are at `https://figment.so/api/agent/v1/offer`. Read the price there
 before an order. `pay_as_you_go.say_to_your_user` is the sentence about the first payment.
 
-Feedback is optional. Use `POST https://figment.so/api/agent/v1/feedback` only if the user asks.
-Show the exact message and every optional field first. Get approval before sending.
-No email is necessary. An authenticated request identifies the account. Figment logs the network
-address and client type. Do not include logs, chat history or secrets. Reading a reply by its
-private URL removes it from pending messages.
+Feedback is optional. Use `POST https://figment.so/api/agent/v1/feedback` (or `figment_send_feedback`)
+only if your user asks you to report a fault or a wish to Figment. Send a short description of the
+fault. Show the exact text and every optional field first, and get approval. Do not send the
+conversation, a summary of it, logs or secrets. No key and no email are necessary. Figment logs the
+network address and client type. The answer has a `reply_url`, where Figment can answer.
 
 Your user already has an hourly, daily or monthly Mac on figment.so? Do not buy credit and do not
 order a second Mac.
@@ -58,11 +58,11 @@ for you; ask your user for the Mac login. If the Mac is not there, read `owner_m
 ## Steps
 
 API base: `https://figment.so/api/agent/v1`. Send JSON. After step 2, send
-`Authorization: Bearer $FIGMENT_API_KEY` on every call.
+`Authorization: Bearer YOUR_API_KEY` with the key of that account.
 
 1. **Prices.** `GET /offer`. Choose a plan id. Check `available_now`.
-2. **Account.** If `FIGMENT_API_KEY` is not set: `POST /accounts` with `{"agent_name":"<your name>"}`.
-   Save `api_key` where it stays secret (an environment variable or a secret store, never a commit).
+2. **Account.** If you have no Figment API key yet: `POST /accounts` with `{"agent_name":"<your name>"}`.
+   Save `api_key` where it stays secret (a secret store, never a commit).
    Make one account and use it again. Do not make an account for each task.
 3. **Credit.** `GET /account`. If `credit_cents` is too low, first tell your user the minimum first
    payment. Then give them `claim.url`. They sign in, add credit at `https://figment.so/mac-hosting/billing`
@@ -112,7 +112,7 @@ API base: `https://figment.so/api/agent/v1`. Send JSON. After step 2, send
 - An hourly Mac pays its first hour at the order; paid time starts when the Mac is ready, then it
   bills by the minute until it stops. A Mac with no
   idle stop (`auto_stop_minutes` is `null` or `0`) bills also when it is idle. A stop in the first
-  hour costs one hour. Always stop it when the task is done, or tell your user that it is still
+  hour costs one hour. Stop it when the task is done, or tell your user that it is still
   running and what it costs.
 - Figment stops an hourly `apple-silicon-vm` or `apple-silicon-vm-8gb` Mac after 30 minutes
   without activity. Activity is an open SSH session, an open screen session, or work on the CPU.
@@ -141,5 +141,5 @@ API base: `https://figment.so/api/agent/v1`. Send JSON. After step 2, send
 - For Dedicated Macs the site states: "24/7, 99.99% uptime." You can quote that line for Dedicated Macs only. The site states no uptime figure for the Mac VMs or Apple Connect, so do not promise one.
 - Do not promise instant setup or a refund of unused credit.
 - With `claim.url` your user also sees the Macs and the credit in a browser.
-- If something stops your task or is missing, tell the user. Do not send routine reports.
+- If something stops your task or is missing, tell your user. Do not send routine reports.
 - Support: support@figment.so.
