@@ -75,13 +75,7 @@ ssh rented-mac 'cd work && xcodebuild test -scheme App -destination "platform=iO
 - Look at the free disk space before a large install: `ssh rented-mac 'df -h /'`.
 - Send the build log back with the results when a build fails.
 
-## 6. In CI
-
-In GitHub Actions, the action `figment-so/run-on-mac` runs one job step on a rented Mac and ends the
-Mac after the step, also when the job fails or is cancelled. The Mac has the Command Line Tools and
-no Xcode.
-
-## 7. Finish
+## 6. Finish
 
 - Copy back the files that you need first.
 - Then stop the Mac as the `figment-mac` skill says (new agent VMs expire after 24 hours unless you request paid storage with your user’s approval), and tell your user what it cost

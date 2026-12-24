@@ -1,7 +1,7 @@
 {
   "name": "figment-mac",
-  "version": "1.4.1",
-  "description": "Rent a Mac by the hour or day. An MCP server and two skills let AI agents on Linux or Windows order a Mac, build for iOS or macOS on it, and stop it. Pay as you go from prepaid credit. The first credit payment is at least $25, also when the Mac costs less.",
+  "version": "1.4.2",
+  "description": "Rent a Mac by the hour or day. An MCP server and two skills let AI agents on Linux or Windows order a Mac with your approval, build for iOS or macOS on it, and stop it. Orders and starts use your prepaid Figment credit, and a new Mac that the agent stops is deleted after 24 hours unless you approve paid storage. Pay as you go from prepaid credit. The first credit payment is at least $25, also when the Mac costs less.",
   "author": {
     "name": "Figment.so",
     "email": "support@figment.so",
