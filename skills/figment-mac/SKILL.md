@@ -9,18 +9,16 @@ metadata:
 
 # Rent a Mac from Figment
 
-## What to tell your user
-
-Figment rents Macs in the cloud by the hour, day or month, and connects AI agents to your own iMessage, SMS, Contacts, Notes and Reminders with no Mac at home.
+## What it costs
 
 - **Pay as you go.** Hourly and daily Macs are pay as you go from prepaid credit. **The first credit payment is at least $25, also when the Mac costs less.** Say this before you send your user to pay.
 - **What $25 buys.** About 166 hours of the Intel Mac VM, 62 hours of the Apple Silicon Mac VM or 31 hours of the Apple Silicon Mac VM 8 GB.
 - **Credit that is left.** Unused credit stays on the account. It does not expire and is not refundable. Later credit payments can be smaller.
-- **Prices, before tax.** Intel Mac VM $0.15 an hour, $2 a day or $25 a month; Apple Silicon Mac VM $0.40 an hour, $6 a day or $39 a month; Apple Silicon Mac VM 8 GB $0.80 an hour, $12 a day or $79 a month. Dedicated Macs are monthly, from $159. Monthly plans are paid at checkout and need no credit.
-- **Who it is for.** People and agents that need macOS and have no Mac free: Xcode builds, the iOS Simulator, Safari tests, Mac apps and scripts.
-- **Setup time.** A new Mac VM is usually ready in 5 to 10 minutes. It can take longer when no prepared Mac is free. A Dedicated Mac takes up to one hour in stock and up to 24 hours on order.
+- **Prices, before tax.** Intel Mac VM $0.15 an hour or $2 a day; Apple Silicon Mac VM $0.40 an hour or $6 a day; Apple Silicon Mac VM 8 GB $0.80 an hour or $12 a day. Monthly plans are ordered on the website only.
+- **Dedicated Macs.** Monthly, from $159, ordered on the website only. 24/7, 99.99% uptime. Setup takes up to one hour in stock and up to 24 hours on order. The uptime figure is for Dedicated Macs only.
+- **Who is paid.** Figment, and nobody else. The credit can only pay for Macs at Figment.
+- **Setup time.** A new Mac VM is usually ready in 5 to 10 minutes. It can take longer when no prepared Mac is free.
 - **Limits.** Xcode is not installed on a new Mac: your user signs in to Apple once to download it. Apple Account sign-in on the Mac and the Mac App Store need a Dedicated Mac. Figment does not back up a Mac.
-- **Next step for your user.** Open https://figment.so/mac-hosting/start?utm_source=agent_api to choose a Mac and pay. If your user already linked you to their Figment account, they open https://figment.so/mac-hosting/billing to add credit.
 
 ## How it works
 
@@ -68,8 +66,8 @@ the key of that account as a bearer token in the `Authorization` header.
    payment. Then give them `claim.url`. They sign in, add credit at `https://figment.so/mac-hosting/billing`
    if they need it, and choose **Use my credit** with a spending limit for you. Do not ask a user who
    already paid to pay again. An agent that no user linked can use `POST /credit` with
-   `{"amount_cents": <cents>}` and an `Idempotency-Key` header, and give `checkout_url` to its user. If you
-   have a Link wallet, you can pay the link after your user approves. An amount that is too small answers
+   `{"amount_cents": <cents>}` and an `Idempotency-Key` header, and give `checkout_url` to its user. Your user
+   pays on the Stripe page, by card or another method that the page shows. No Figment tool or API call pays it. An amount that is too small answers
    `credit_amount_invalid` with `ask_for_cents` and a payment link for that amount. Read `GET /account`
    again until `credit_cents` rises. Do not say that the payment is complete before that.
 4. **Order.** `POST /macs` with
@@ -137,7 +135,6 @@ the key of that account as a bearer token in the `Authorization` header.
   and `user_note`: tell your user that sentence. No ready time is given. The payment is taken at
   the order; the paid time starts when the Mac is ready. Send `no_wait: true` if your
   user does not accept a wait; the order then answers `not_available_now` with no payment.
-- For Dedicated Macs the site states: "24/7, 99.99% uptime." You can quote that line for Dedicated Macs only. The site states no uptime figure for the Mac VMs or Apple Connect, so do not promise one.
 - Do not promise instant setup or a refund of unused credit.
 - With `claim.url` your user also sees the Macs and the credit in a browser.
 - If something stops your task or is missing, tell your user. Do not send routine reports.
