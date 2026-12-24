@@ -75,8 +75,8 @@ the key of that account as a bearer token in the `Authorization` header.
    new `Idempotency-Key`. Send `accept_terms` and `authorization` only if your user agreed to the terms
    at `https://figment.so/terms` and allowed the rental. An order also accepts Apple's macOS software
    license agreement (`https://www.apple.com/legal/sla/`) for the account; tell your user.
-   - The plan `intel-vm` also needs `"intel_compatibility_accepted":true`; read its notice in the offer
-     to your user first.
+   - For the plan `intel-vm`, `accept_terms` also accepts its compatibility limits; read its notice in
+     the offer to your user first.
    - The plans `apple-silicon-vm` and `apple-silicon-vm-8gb` (more memory and storage) also need
      `"allocation_accepted":true`, `"allocation_revision"`, `"power_policy_revision"` and
      `"allocation_disclosure_version"`. Read the plan in the offer. Show its
