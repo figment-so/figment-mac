@@ -15,6 +15,7 @@ metadata:
 - **What $25 buys.** About 166 hours of the Intel Mac VM, 62 hours of the Apple Silicon Mac VM or 31 hours of the Apple Silicon Mac VM 8 GB.
 - **Credit that is left.** Unused credit stays on the account. It does not expire and is not refundable. Later credit payments can be smaller.
 - **Prices, before tax.** Intel Mac VM $0.15 an hour or $2 a day; Apple Silicon Mac VM $0.40 an hour or $6 a day; Apple Silicon Mac VM 8 GB $0.80 an hour or $12 a day. Monthly plans are ordered on the website only.
+- **Dedicated Macs.** Monthly, from $159, ordered on the website only. 24/7, 99.99% uptime. Setup takes up to one hour in stock and up to 24 hours on order. The uptime figure is for Dedicated Macs only.
 - **Who is paid.** Figment, and nobody else. The credit can only pay for Macs at Figment.
 - **Setup time.** A new Mac VM is usually ready in 5 to 10 minutes. It can take longer when no prepared Mac is free.
 - **Limits.** Xcode is not installed on a new Mac: your user signs in to Apple once to download it. Apple Account sign-in on the Mac and the Mac App Store need a Dedicated Mac. Figment does not back up a Mac.
@@ -65,8 +66,8 @@ the key of that account as a bearer token in the `Authorization` header.
    payment. Then give them `claim.url`. They sign in, add credit at `https://figment.so/mac-hosting/billing`
    if they need it, and choose **Use my credit** with a spending limit for you. Do not ask a user who
    already paid to pay again. An agent that no user linked can use `POST /credit` with
-   `{"amount_cents": <cents>}` and an `Idempotency-Key` header, and give `checkout_url` to its user. Only the
-   user pays, on the Stripe page. An amount that is too small answers
+   `{"amount_cents": <cents>}` and an `Idempotency-Key` header, and give `checkout_url` to its user. Your user
+   pays on the Stripe page, by card or another method that the page shows. No Figment tool or API call pays it. An amount that is too small answers
    `credit_amount_invalid` with `ask_for_cents` and a payment link for that amount. Read `GET /account`
    again until `credit_cents` rises. Do not say that the payment is complete before that.
 4. **Order.** `POST /macs` with
