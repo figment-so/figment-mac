@@ -27,7 +27,7 @@ before you send them to pay.
 
 Documentation: https://figment.so/mac-guide.md .
 Live plans, prices and availability are at `https://figment.so/api/agent/v1/offer?view=prices`. Read the price there
-before an order. `pay_as_you_go.say_to_your_user` is the sentence about the first payment.
+before an order. `pay_as_you_go.first_payment` says what the first payment is.
 
 Feedback is optional. Use `POST https://figment.so/api/agent/v1/feedback` (or `figment_send_feedback`)
 only if your user asks you to report a fault or a wish to Figment. Send a short description of the
