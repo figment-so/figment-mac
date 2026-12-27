@@ -4,7 +4,7 @@ description: Rent a Mac in the cloud from Figment when a task needs macOS and no
 license: MIT
 metadata:
   author: Figment
-  homepage: https://figment.so/agents.md
+  homepage: https://figment.so/mac-guide.md
 ---
 
 # Rent a Mac from Figment
@@ -15,7 +15,6 @@ metadata:
 - **What $25 buys.** About 166 hours of the Intel Mac VM, 62 hours of the Apple Silicon Mac VM or 31 hours of the Apple Silicon Mac VM 8 GB.
 - **Credit that is left.** Unused credit stays on the account. It does not expire and is not refundable. Later credit payments can be smaller.
 - **Prices, before tax.** Intel Mac VM $0.15 an hour or $2 a day; Apple Silicon Mac VM $0.40 an hour or $6 a day; Apple Silicon Mac VM 8 GB $0.80 an hour or $12 a day. Monthly plans are ordered on the website only.
-- **Dedicated Macs.** Monthly, from $159, ordered on the website only. 24/7, 99.99% uptime. Setup takes up to one hour in stock and up to 24 hours on order. The uptime figure is for Dedicated Macs only.
 - **Who is paid.** Figment, and nobody else. The credit can only pay for Macs at Figment.
 - **Setup time.** A new Mac VM is usually ready in 5 to 10 minutes. It can take longer when no prepared Mac is free.
 - **Limits.** Xcode is not installed on a new Mac: your user signs in to Apple once to download it. Apple Account sign-in on the Mac and the Mac App Store need a Dedicated Mac. Figment does not back up a Mac.
@@ -26,8 +25,8 @@ Figment rents Macs by the hour or by the day through an HTTP API and an MCP serv
 Your user pays for prepaid credit, and you spend that credit. Tell them the minimum first payment (above)
 before you send them to pay.
 
-The full guide is `https://figment.so/agents.md`. Read it when you need a detail that is not here.
-Live plans, prices and availability are at `https://figment.so/api/agent/v1/offer`. Read the price there
+Documentation: https://figment.so/mac-guide.md .
+Live plans, prices and availability are at `https://figment.so/api/agent/v1/offer?view=prices`. Read the price there
 before an order. `pay_as_you_go.say_to_your_user` is the sentence about the first payment.
 
 Feedback is optional. Use `POST https://figment.so/api/agent/v1/feedback` (or `figment_send_feedback`)
@@ -49,7 +48,8 @@ for you; ask your user for the Mac login. If the Mac is not there, read `owner_m
 - If the MCP server `https://figment.so/api/mcp` is connected, use its tools (`figment_get_offer`,
   `figment_create_account`, `figment_get_account`, `figment_buy_credit`, `figment_start_mac`,
   `figment_get_mac`, `figment_get_mac_access`, `figment_stop_mac`, `figment_resume_mac`,
-  `figment_set_auto_stop`, `figment_send_feedback`, `figment_get_feedback_reply`).
+  `figment_set_auto_stop`, `figment_list_ssh_keys`, `figment_add_ssh_key`, `figment_remove_ssh_key`,
+  `figment_install_ssh_keys`, `figment_send_feedback`, `figment_get_feedback_reply`).
   `figment_start_mac` orders a new Mac; `figment_resume_mac` starts a stopped Mac again;
   `figment_set_auto_stop` changes the idle stop of a Mac. If not, use the HTTP API below.
 
@@ -89,9 +89,9 @@ the key of that account as a bearer token in the `Authorization` header.
    port and user name, a one-time link to the Mac screen in a browser, and the Mac login when it is
    available.
 7. **Work.** Connect with SSH (`ssh -p <port> <username>@<host>`) and the Mac password, or open the
-   console link in a browser. An `ssh_public_key` sent with the order is not
-   installed on the Mac. The guide has the steps for a key, and commands that do not print the password
-   ("Use SSH from an agent").
+   console link in a browser. To use a key, save the public key one time with
+   `POST /ssh-keys` (`{"public_key":"ssh-ed25519 ..."}`). Each new Mac of the account then accepts it when it
+   is ready. `POST /macs/{id}/ssh-keys` installs the saved keys on a Mac that already runs.
 8. **Stop.** `POST /macs/{id}/stop` when you pause or the task is done. The running charge stops.
    Save needed files before stopping. For new agent VMs, the default is permanent deletion 24 hours
    after an explicit API or MCP stop. Tell the user the deadline in `delete_at` and cost in `spent_cents`.
