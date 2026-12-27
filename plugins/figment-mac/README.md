@@ -31,6 +31,8 @@ no hooks, no scripts and no program that runs on your computer.
 | `figment_stop_mac` | Stops a Mac. A new agent Mac and its files are deleted 24 hours later, unless you approve paid storage. |
 | `figment_resume_mac` | Starts a stopped Mac again. It uses prepaid credit. |
 | `figment_set_auto_stop` | Changes after how many idle minutes a Mac stops, or turns that stop off. |
+| `figment_list_ssh_keys`, `figment_add_ssh_key`, `figment_remove_ssh_key` | The saved SSH public keys of the account. Each new Mac accepts them. |
+| `figment_install_ssh_keys` | Installs the saved SSH public keys on a Mac that already runs. |
 | `figment_send_feedback`, `figment_get_feedback_reply` | Optional fault report to Figment, and its answer. |
 
 ## What Claude can do in your name
@@ -50,7 +52,7 @@ messages and does not publish anything.
 ## Cost and payment
 
 The plugin is free. A Mac costs money. Pay as you go from prepaid credit. The first credit payment is at least $25, also when the Mac costs less.
-Unused credit stays on the account and is not refundable. Live prices: https://figment.so/api/agent/v1/offer
+Unused credit stays on the account and is not refundable. Live prices: https://figment.so/api/agent/v1/offer?view=prices
 
 - **You pay, on a page of Stripe or Figment.** The plugin has no card, no wallet and no payment token, and it never asks for a card
   number. `figment_buy_credit` only returns the link. One payment through that link is at most 500 US dollars.
@@ -94,4 +96,4 @@ Terms: https://figment.so/terms
 
 ## Support
 
-support@figment.so. Full guide: https://figment.so/agents.md
+support@figment.so. Documentation: https://figment.so/mac-guide.md

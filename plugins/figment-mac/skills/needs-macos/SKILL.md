@@ -4,7 +4,7 @@ description: "Use when a task needs macOS and this machine runs Linux or Windows
 license: MIT
 metadata:
   author: Figment
-  homepage: https://figment.so/agents.md
+  homepage: https://figment.so/mac-guide.md
 ---
 
 # The task needs macOS, and this machine is not a Mac
@@ -34,10 +34,10 @@ Run `uname -s`.
 Renting a Mac costs money. Tell your user:
 
 - why the task needs macOS (quote the error),
-- the plan and its hourly price, read now from `https://figment.so/api/agent/v1/offer` (never quote a
+- the plan and its hourly price, read now from `https://figment.so/api/agent/v1/offer?view=prices` (never quote a
   price from memory),
 - that setup is not instant,
-- that a task with Xcode needs them to sign in to Apple one time (the guide section "Install Xcode").
+- that a task with Xcode needs them to sign in to Apple one time (the app "Install Xcode" in the Dock of the Mac).
 
 Continue only when they agree. If they have a Mac, they can run the step there instead.
 
@@ -49,13 +49,13 @@ offer. Check `available_now` in the offer.
 
 Use the `figment-mac` skill of this plugin, or the MCP tools `figment_*` if the server
 `https://figment.so/api/mcp` is connected. They cover the account, the payment link for your user,
-the order, the wait for `ready`, the access call and the SSH key. SSH steps that keep the password out
-of logs: "Use SSH from an agent" in `https://figment.so/agents.md`.
+the order, the wait for `ready`, the access call and the SSH key. A saved SSH key keeps the password out of
+logs: `figment_add_ssh_key` before the order, or `figment_install_ssh_keys` on a Mac that already runs.
 
 ## 5. Copy the project, build, bring the results back
 
-Here `rented-mac` is the SSH name of the Mac, with the address, port and user name of the access call and the
-options of the guide section "Use SSH from an agent":
+Here `rented-mac` is the SSH name of the Mac, with the address, port and user name of the access call and
+your key in the SSH configuration:
 
 ```bash
 tar -czf - --exclude=.git --exclude=node_modules -C /path/to/project . | ssh rented-mac 'mkdir -p work && tar -xzf - -C work'

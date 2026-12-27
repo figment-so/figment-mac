@@ -49,7 +49,8 @@ for you; ask your user for the Mac login. If the Mac is not there, read `owner_m
 - If the MCP server `https://figment.so/api/mcp` is connected, use its tools (`figment_get_offer`,
   `figment_create_account`, `figment_get_account`, `figment_buy_credit`, `figment_start_mac`,
   `figment_get_mac`, `figment_get_mac_access`, `figment_stop_mac`, `figment_resume_mac`,
-  `figment_set_auto_stop`, `figment_send_feedback`, `figment_get_feedback_reply`).
+  `figment_set_auto_stop`, `figment_list_ssh_keys`, `figment_add_ssh_key`, `figment_remove_ssh_key`,
+  `figment_install_ssh_keys`, `figment_send_feedback`, `figment_get_feedback_reply`).
   `figment_start_mac` orders a new Mac; `figment_resume_mac` starts a stopped Mac again;
   `figment_set_auto_stop` changes the idle stop of a Mac. If not, use the HTTP API below.
 
@@ -89,9 +90,10 @@ the key of that account as a bearer token in the `Authorization` header.
    port and user name, a one-time link to the Mac screen in a browser, and the Mac login when it is
    available.
 7. **Work.** Connect with SSH (`ssh -p <port> <username>@<host>`) and the Mac password, or open the
-   console link in a browser. An `ssh_public_key` sent with the order is not
-   installed on the Mac. The guide has the steps for a key, and commands that do not print the password
-   ("Use SSH from an agent").
+   console link in a browser. To use a key, save the public key one time with
+   `POST /ssh-keys` (`{"public_key":"ssh-ed25519 ..."}`). Each new Mac of the account then accepts it when it
+   is ready. `POST /macs/{id}/ssh-keys` installs the saved keys on a Mac that already runs. The guide has
+   the details, and commands that do not print the password ("Use SSH from an agent").
 8. **Stop.** `POST /macs/{id}/stop` when you pause or the task is done. The running charge stops.
    Save needed files before stopping. For new agent VMs, the default is permanent deletion 24 hours
    after an explicit API or MCP stop. Tell the user the deadline in `delete_at` and cost in `spent_cents`.

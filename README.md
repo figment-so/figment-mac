@@ -30,14 +30,16 @@ Guide: https://figment.so/icloud/agents.md . Price and setup: https://figment.so
 
 Remote server, Streamable HTTP: `https://figment.so/api/mcp`
 
-For Claude.ai, the Figment connector at `https://figment.so/mcp` offers Mac access to eligible
-accounts that grant permission. The separate [ChatGPT package](chatgpt/) uses OAuth and
+For Claude and other apps with a sign-in, the [Figment Mac connector](https://figment.so/mac-hosting/connector) at
+`https://figment.so/mac/mcp` sees, starts and stops the Macs of your Figment account. The separate [ChatGPT package](chatgpt/) uses OAuth and
 `https://figment.so/api/chatgpt-mac`. It reads balances, rental states, costs and scheduled
 deletion dates. It opens the signed-in dashboard and supports confirmed starts and stops of existing Macs. The tools below are for the agent server at `/api/mcp`.
 
 Tools: `figment_get_offer`, `figment_create_account`, `figment_get_account`, `figment_buy_credit`,
 `figment_start_mac` (a new Mac), `figment_get_mac`, `figment_get_mac_access`, `figment_stop_mac`,
-`figment_resume_mac` (start a stopped Mac again), `figment_set_auto_stop`, `figment_send_feedback`,
+`figment_resume_mac` (start a stopped Mac again), `figment_set_auto_stop` (change the idle stop of a
+Mac), `figment_list_ssh_keys`, `figment_add_ssh_key`, `figment_remove_ssh_key` (the saved SSH public keys of the
+account), `figment_install_ssh_keys` (put them on a Mac that already runs), `figment_send_feedback`,
 `figment_get_feedback_reply` (the answer of Figment to a feedback message).
 
 The first two tools, `figment_send_feedback` and `figment_get_feedback_reply` need no key. The others take the key from `figment_create_account`, as an
