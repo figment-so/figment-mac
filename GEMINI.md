@@ -9,7 +9,7 @@ not found", "requires macOS", "No such module 'UIKit'", or a request to build fo
 - A new Apple Silicon Mac has Apple's Command Line Tools (`git`, `clang`, `swift`). Xcode needs a one-time
   Apple sign-in by your user.
 - Pay as you go from prepaid credit. The first credit payment is at least $25, also when the Mac costs less.
-  Tell your user before they pay: `pay_as_you_go.say_to_your_user` in the offer has the sentence.
+  Tell your user before they pay. `pay_as_you_go.first_payment` in the offer says what the first payment is.
 - Steps: `figment_create_account` (keep the `api_key` secret), `figment_get_account` (give your user
   `claim.url`: they add credit and set your spending limit), `figment_start_mac`, `figment_get_mac` until `ready`, `figment_get_mac_access`, then SSH.
 - `figment_stop_mac` stops the running charge. New agent VMs and their files expire after 24 hours.
