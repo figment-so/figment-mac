@@ -31,7 +31,7 @@ Run `uname -s`.
 
 ## 3. Ask your user first
 
-Renting a Mac costs money. Tell your user:
+Renting a Mac costs money, so the user decides. The question has:
 
 - why the task needs macOS (quote the error),
 - the plan and its hourly price, read now from `https://figment.so/api/agent/v1/offer?view=prices` (never quote a
@@ -78,7 +78,7 @@ ssh rented-mac 'cd work && xcodebuild test -scheme App -destination "platform=iO
 ## 6. Finish
 
 - Copy back the files that you need first.
-- Then stop the Mac as the `figment-mac` skill says (new agent VMs expire after 24 hours unless you request paid storage with your user’s approval), and tell your user what it cost
-  (`spent_cents`). A Mac that runs is billed, also when it is idle.
+- Then stop the Mac as the `figment-mac` skill says (new agent VMs expire after 24 hours unless you request paid storage with your user’s approval). `spent_cents`
+  is what it cost. A Mac that runs is billed, also when it is idle.
 - The Mac password and the API key are secrets. Do not print them in chat, logs or commits.
 - Send feedback to Figment only if your user asks for it and approves the exact text.
