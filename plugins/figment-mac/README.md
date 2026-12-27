@@ -70,8 +70,9 @@ You can delete a Mac in the dashboard: https://figment.so/mac-hosting/account
 ## What the answers contain
 
 The answers of the tools have the prices, the limits and the rules of the Mac plans, also of the plans that you can only order on
-the website. When the credit does not cover an order, the answer has a link to add credit. When no Mac of a plan is free, it can
-name another Figment plan. The plugin has no other advertising.
+the website. When the credit does not cover an order, the answer has the
+missing amount or the limit that stops it, and where you pay or change it. A payment always needs your approval. When no
+Mac of a plan is free, the answer can name another Figment plan. The plugin has no other advertising.
 
 ## API key
 

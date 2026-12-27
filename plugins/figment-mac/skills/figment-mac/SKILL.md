@@ -126,8 +126,10 @@ the key of that account as a bearer token in the `Authorization` header.
 - A start is charged when the Mac runs again. Hourly: inside an hour that is paid it costs nothing
   more; after it, a new first hour. Daily: inside the paid day it costs nothing; after it, a new day.
 - The API and the MCP tools cannot delete a Mac. Your user deletes a Mac in the dashboard.
-- If an order answers `402 credit_required`, the credit is too low. `minimum_purchase_cents` is the smallest
-  payment that covers it. Ask the user before they pay. Then send the same order again with the same
+- If an order answers `402 credit_required`, `reason` says what stops it. `credit_too_low`: the account needs credit;
+  `minimum_purchase_cents`, when it is there, is the smallest payment that covers the order, and the user approves it first.
+  `agent_limit`: only the spending limit of this agent is too low; the user raises it at `raise_limit_url`, with no payment.
+  `credit_not_shared`: the user can allow this agent to use their credit at https://figment.so/mac-hosting/agents. Then send the same order again with the same
   `Idempotency-Key`.
 - If `available_now` is false, the order is still taken and paid. The answer has `being_prepared: true`
   and no ready time, so ask the user first if they accept a wait. The payment is taken at
