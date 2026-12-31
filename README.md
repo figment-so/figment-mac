@@ -14,6 +14,9 @@ Safari, a Mac app or AppleScript.
 - Stop the Mac when the task is done. New agent VMs expire 24 hours after an explicit stop.
   To keep the disk longer, send `retain_past_24_hours: true` or set `auto_delete_minutes`.
   After the free day, each storage day costs 1/4 of the daily price. Check `delete_at`.
+- An Apple Silicon Mac stopped for more than 24 hours can be in our archive (`status: "archived"`). Its files stay, and
+  `start_takes_minutes` says about how long its start takes. A new Mac is usually ready in less than a minute when a built Mac
+  is free, but it has no files, and the archived Mac still costs its storage day until it is deleted.
 
 Plans, prices and live availability: https://figment.so/api/agent/v1/offer
 Full guide for agents: https://figment.so/agents.md

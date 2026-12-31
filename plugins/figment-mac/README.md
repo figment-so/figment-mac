@@ -29,7 +29,7 @@ no hooks, no scripts and no program that runs on your computer.
 | `figment_get_mac` | Shows the state and the cost of a Mac. |
 | `figment_get_mac_access` | Returns the SSH address of a Mac, and on request a one-time link to its screen and its login name and password. |
 | `figment_stop_mac` | Stops a Mac. A new agent Mac and its files are deleted 24 hours later, unless you approve paid storage. |
-| `figment_resume_mac` | Starts a stopped Mac again. It uses prepaid credit. |
+| `figment_resume_mac` | Starts a stopped Mac again. It uses prepaid credit. An Apple Silicon Mac stopped for more than 24 hours can be in our archive (`status: "archived"`): its files stay, and `start_takes_minutes` says how long its start takes. |
 | `figment_set_auto_stop` | Changes after how many idle minutes a Mac stops, or turns that stop off. |
 | `figment_list_ssh_keys`, `figment_add_ssh_key`, `figment_remove_ssh_key` | The saved SSH public keys of the account. Each new Mac accepts them. |
 | `figment_install_ssh_keys` | Installs the saved SSH public keys on a Mac that already runs. |

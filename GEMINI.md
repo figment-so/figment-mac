@@ -16,6 +16,9 @@ not found", "requires macOS", "No such module 'UIKit'", or a request to build fo
   For paid storage set `retain_past_24_hours: true` with the user's approval. The first day is free.
   Each later day costs 1/4 of the daily price. Check `delete_at`. Use `figment_resume_mac` before
   the deadline to restart the same Mac.
+- An Apple Silicon Mac stopped for more than 24 hours can be in our archive (`status: "archived"`). Its files stay, and
+  `start_takes_minutes` says about how long its start takes. A new Mac is usually ready in less than a minute when a built Mac
+  is free, but it has no files, and the archived Mac still costs its storage day until it is deleted.
 - The skills in `skills/figment-mac` and `skills/needs-macos` have the full steps. Guide:
   https://figment.so/agents.md
 - Never print the Mac password or the API key.

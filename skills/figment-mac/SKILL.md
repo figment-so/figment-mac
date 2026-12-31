@@ -15,7 +15,7 @@ metadata:
 - **What $25 buys.** About 166 hours of the Intel Mac VM, 62 hours of the Apple Silicon Mac VM or 31 hours of the Apple Silicon Mac VM 8 GB.
 - **Credit that is left.** Unused credit stays on the account. It does not expire and is not refundable. Later credit payments can be smaller.
 - **Prices, before tax.** Intel Mac VM $0.15 an hour or $2 a day; Apple Silicon Mac VM $0.40 an hour or $6 a day; Apple Silicon Mac VM 8 GB $0.80 an hour or $12 a day. Monthly plans are ordered on the website only.
-- **Dedicated Macs.** Monthly, from $159, ordered on the website only. 24/7, 99.99% uptime. Setup takes up to one hour in stock and up to 24 hours on order. The uptime figure is for Dedicated Macs only.
+- **Dedicated Macs.** Monthly, from $159, ordered on the website only. 24/7, 99.99% uptime. In stock: ready in minutes after payment. On order: up to 24 hours. The uptime figure is for Dedicated Macs only.
 - **Who is paid.** Figment, and nobody else. The credit can only pay for Macs at Figment.
 - **Setup time.** A new Mac VM is usually ready in 5 to 10 minutes. It can take longer when no prepared Mac is free.
 - **Limits.** Xcode is not installed on a new Mac: your user signs in to Apple once to download it. Apple Account sign-in on the Mac and the Mac App Store need a Dedicated Mac. Figment does not back up a Mac.
@@ -59,7 +59,8 @@ for you; ask your user for the Mac login. If the Mac is not there, read `owner_m
 API base: `https://figment.so/api/agent/v1`. Send JSON. After step 2, send
 the key of that account as a bearer token in the `Authorization` header.
 
-1. **Prices.** `GET /offer`. Choose a plan id. Check `available_now`.
+1. **Prices.** `GET /offer`. Choose a plan id. Check `available_now`. `built_mac_free_now: true` means
+   that a new Mac is usually ready in less than a minute; with `false` it must be built first (about 10 to 15 minutes).
 2. **Account.** If you have no Figment API key yet: `POST /accounts` with `{"agent_name":"<your name>"}`.
    The answer has `api_key` one time. Keep it private and never commit it.
    Make one account and use it again. Do not make an account for each task.
@@ -102,8 +103,14 @@ the key of that account as a bearer token in the `Authorization` header.
    day costs 1/4 of the plan's daily price (`storage.price_per_day_cents`) from credit.
 9. **Continue.** To continue, start the same Mac: `POST /macs/{id}/start`, then wait for `ready`
    and read `/access` again. When your user will not need the Mac again, stop it with
-   `auto_delete_minutes: 0`. The API cannot delete a Mac: only your user can, in the dashboard
-   (`links.manage` in the offer).
+   `auto_delete_minutes: 0`. An Apple Silicon VM that was stopped for more than 24 hours can be in our
+   archive: its files stay, and the start then takes about 30 minutes to 2 hours, depending on how full the disk is (`status: "restoring"`).
+   Before the start, `GET /macs/{id}` shows `status: "archived"`, `start_takes_minutes` (the estimate for
+   this Mac) and `start_note`. No compute charge starts before it runs. The other way is a new Mac:
+   usually ready in less than a minute when a built Mac is free, else in about 15 minutes (`built_mac_free_now`
+   in the offer says which), but without the files. It costs its normal price, and the archived Mac still costs its storage day until it is
+   deleted. A stopped Mac counts in the limit of Macs for an agent.
+   The API cannot delete a Mac: only your user can, in the dashboard (`links.manage` in the offer).
 
 ## Rules
 
